@@ -1,7 +1,11 @@
-public class Wasser extends Hindernisse{
+public class Wasser extends Ebenen{
 
-    public Wasser(int[][]pos){
-        super(pos, 5, true);
+    public Wasser(){        //erstellt Ebene Wasser, Zeit zum überqueren 5s
+        super("Wasser", 4, true);
     }
+
+
+
+
 
 }

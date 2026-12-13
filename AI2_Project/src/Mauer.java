@@ -1,6 +1,5 @@
-public class Mauer extends Hindernisse{
-
-    public Mauer(int[][]pos){
-        super(pos, 0, false);
+public class Mauer extends Ebenen{
+    public Mauer(){
+        super("Mauer", 0, false);
     }
 }

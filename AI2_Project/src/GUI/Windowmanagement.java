@@ -1,4 +1,6 @@
 package GUI;
+import Map.KarteErstellen;
+
 import java.awt.*;
 import javax.swing.*;
 
@@ -6,6 +8,7 @@ import javax.swing.*;
  * Class for Window Management and Generation
  */
 public class Windowmanagement extends JFrame {
+    private final KarteErstellen Karte = new KarteErstellen(10,10);
     private final JPanel Tab = new JPanel();
     private final String[] TerrainTypes = {};
 
@@ -15,11 +18,19 @@ public class Windowmanagement extends JFrame {
     public Windowmanagement() {
         setTitle("AI2 Project");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(800, 600);
+        setSize(1100, 800);
         setLayout(new BorderLayout());
         setLocationRelativeTo(null);
+        getContentPane().setBackground(Color.DARK_GRAY);
         MenuBar();
+
+        JPanel map = new JPanel(new GridBagLayout());
+        Worldmap worldmap = new Worldmap(Karte);
+        map.add(worldmap);
+        add(map,BorderLayout.CENTER);
+
         setVisible(true);
+
     }
 
     /**
@@ -42,6 +53,7 @@ public class Windowmanagement extends JFrame {
 
     /**
      * implements all functions Save related
+     *
      * @return JMenu of all Save related functions
      */
     private JMenu SaveMenu() {
@@ -55,24 +67,31 @@ public class Windowmanagement extends JFrame {
         });
         JMenuItem saveastxt = new JMenuItem("Save as Text document");
         saveastxt.addActionListener(e -> {
-        System.out.println("Save as Text document");
+            System.out.println("Save as Text document");
         });
         Save.add(save);
         Save.add(saveastxt);
-        return  Save;
+        return Save;
     }
 
     /**
      * Implements all functions Help or Info related
+     *
      * @return JMenu of all Help related functions
      */
     private JMenu HelpMenu() {
         JMenu Help = new JMenu("Help");
         JMenuItem About = new JMenuItem("About");
         About.addActionListener(e -> {
-            JOptionPane.showMessageDialog(this,"AI2 Projekt - Maps V0.1 from xxx and yyy");
+            JOptionPane.showMessageDialog(this, "AI2 Projekt - Maps V0.1 from xxx and yyy");
         });
         Help.add(About);
         return Help;
     }
+
+    private  void Worldmap() {
+
+    }
 }
+
+

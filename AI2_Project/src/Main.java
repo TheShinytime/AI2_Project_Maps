@@ -1,4 +1,5 @@
 import GUI.Windowmanagement;
+import Map.*;
 
 import javax.swing.*;
 
